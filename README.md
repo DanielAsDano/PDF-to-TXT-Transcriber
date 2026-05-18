@@ -143,7 +143,7 @@ pip install pypdf python-docx
 Ejecutar la aplicación:
 
 ```bash
-python transcritorDePDFS.py
+python app.py
 ```
 
 ---
