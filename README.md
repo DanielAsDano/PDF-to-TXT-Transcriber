@@ -1,80 +1,249 @@
-# PDF to TXT Transcriber
+# Document Text Extractor
 
-Una herramienta de línea de comandos que extrae y unifica el texto de múltiples archivos PDF en un solo archivo `.txt`, ordenados cronológicamente por fecha de modificación.
+Aplicación de escritorio desarrollada en Python para extraer y unificar texto desde múltiples documentos en un único archivo consolidado.
 
-## Problemática que resuelve
+Compatible con:
 
-Cuando necesitas analizar varios PDFs con un modelo de inteligencia artificial (ChatGPT, Claude, Gemini, etc.), adjuntarlos como archivos tiene limitaciones importantes:
+- PDF
+- DOCX
+- Markdown (.md)
 
-- **Consumo excesivo de tokens:** Los modelos procesan PDFs de forma ineficiente, elevando el costo y reduciendo el espacio disponible para el contexto útil.
-- **Pérdida de contexto:** Al subir múltiples archivos separados, el modelo los trata de forma aislada, dificultando el análisis conjunto.
-- **Formatos no compatibles:** Algunas plataformas no aceptan PDFs directamente o los interpretan con errores.
+La aplicación incluye:
 
-Este script resuelve eso extrayendo todo el texto de tus PDFs y consolidándolo en un único `.txt` limpio y listo para pegarse en cualquier modelo, ahorrando tokens y obteniendo respuestas más precisas.
+- Interfaz gráfica
+- Soporte para subcarpetas
+- Vista previa del contenido
+- Barra de progreso
+- Exportación en múltiples formatos
+- Estadísticas de procesamiento
 
-## Requisitos
+---
 
-- Python 3.7 o superior
-- La librería [`pypdf`](https://pypi.org/project/pypdf/)
+# Problemática que resuelve
 
-## Configuración del entorno
+Cuando se trabaja con grandes cantidades de documentos para análisis, investigación o uso con modelos de inteligencia artificial como ChatGPT, Claude o Gemini, aparecen varios problemas comunes:
 
-**1. Clona el repositorio**
+- Los documentos están distribuidos en múltiples archivos separados.
+- Los modelos procesan archivos individuales de forma menos eficiente.
+- Existe pérdida de contexto entre documentos.
+- Algunos formatos generan errores de interpretación.
+
+Esta aplicación resuelve el problema extrayendo el contenido de múltiples documentos y consolidándolo en un único archivo estructurado y fácil de procesar.
+
+Esto permite:
+
+- Mejor análisis documental
+- Menor consumo de tokens en modelos IA
+- Mayor contexto compartido
+- Preparación de datasets textuales
+- Indexación documental
+- Procesamiento masivo de información
+
+---
+
+# Características
+
+## Extracción de documentos
+
+- PDFs con texto embebido
+- Documentos DOCX
+- Archivos Markdown
+
+## Modos de procesamiento
+
+- Carpeta actual
+- Carpeta + subcarpetas
+
+## Exportación
+
+Formatos disponibles:
+
+- TXT
+- Markdown
+- JSON
+- DOCX
+
+## Interfaz gráfica
+
+- Selector de carpetas
+- Vista previa de contenido
+- Log en tiempo real
+- Barra de progreso
+- Cancelación de proceso
+- Limpieza de sesión
+
+## Estadísticas automáticas
+
+La aplicación muestra:
+
+- Archivos procesados
+- Cantidad de palabras
+- Cantidad de caracteres
+- Tamaño total procesado
+- Tiempo total de extracción
+
+---
+
+# Requisitos
+
+- Python 3.9 o superior
+
+---
+
+# Dependencias
+
+```bash
+pip install pypdf python-docx
+```
+
+---
+
+# Configuración del entorno
+
+## 1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/tu-usuario/tu-repo.git
+
 cd tu-repo
 ```
 
-**2. (Opcional pero recomendado) Crea un entorno virtual**
+---
+
+## 2. Crear entorno virtual
+
+### Windows
 
 ```bash
-python -m venv venv
+python -m venv .venv
 
-# En Windows:
-venv\Scripts\activate
-
-# En macOS/Linux:
-source venv/bin/activate
+.venv\Scripts\activate
 ```
 
-**3. Instala las dependencias**
+### Linux / macOS
 
 ```bash
-pip install pypdf
+python3 -m venv .venv
+
+source .venv/bin/activate
 ```
 
-## Uso
+---
 
-1. Abre el archivo `main.py` y reemplaza la variable `ruta_carpeta` con la ruta de la carpeta que contiene tus PDFs:
+## 3. Instalar dependencias
+
+```bash
+pip install pypdf python-docx
+```
+
+---
+
+# Uso
+
+Ejecutar la aplicación:
+
+```bash
+python transcritorDePDFS.py
+```
+
+---
+
+# Crear ejecutable (.exe)
+
+Instalar PyInstaller:
+
+```bash
+pip install pyinstaller
+```
+
+Compilar:
+
+```bash
+pyinstaller --windowed --onedir --name DocumentTextExtractor bootstrap.py
+```
+
+El ejecutable se generará dentro de:
+
+```text
+dist/DocumentTextExtractor/
+```
+
+---
+
+# Flujo de trabajo
+
+1. Seleccionar carpeta de documentos
+2. Elegir modo de extracción
+3. Seleccionar formato de salida
+4. Ejecutar extracción
+5. Revisar vista previa y estadísticas
+6. Abrir archivo generado
+
+---
+
+# Estructura de salida
+
+```text
+============================================================
+ARCHIVO: documento1.pdf
+============================================================
+
+(contenido extraído)
+
+
+============================================================
+ARCHIVO: documento2.docx
+============================================================
+
+(contenido extraído)
+```
+
+---
+
+# Casos de uso
+
+- Preparación de datasets para IA
+- Consolidación documental
+- Indexación de conocimiento
+- Procesamiento masivo de archivos
+- Investigación académica
+- Migración documental
+- Análisis textual
+- Sistemas RAG
+- Búsqueda semántica
+
+---
+
+# Arquitectura
 
 ```python
-ruta_carpeta = r"C:\Users\TuUsuario\Documents\MisPDFs"
+EXTRACTORES = {
+    ".pdf": extraer_pdf,
+    ".docx": extraer_docx,
+    ".md": extraer_md,
+}
 ```
 
-2. Ejecuta el script:
+Esto permite extender fácilmente el sistema para nuevos formatos:
 
-```bash
-python main.py
-```
+- XLSX
+- PPTX
+- HTML
+- CSV
+- EPUB
+- TXT
 
-3. El archivo de salida `pdfs_transcritos.txt` se generará automáticamente dentro de la misma carpeta que indicaste.
+---
 
-## Estructura de salida
+# Tecnologías utilizadas
 
-El `.txt` generado incluye separadores claros por archivo para facilitar la lectura:
+- Python
+- Tkinter
+- pypdf
+- python-docx
 
-```
---- INICIO DEL ARCHIVO: documento1.pdf ---
+---
 
-(contenido extraído...)
+# Licencia
 
---- FIN DEL ARCHIVO: documento1.pdf ---
-
-
---- INICIO DEL ARCHIVO: documento2.pdf ---
-
-(contenido extraído...)
-
---- FIN DEL ARCHIVO: documento2.pdf ---
-```
+MIT
